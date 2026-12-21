@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade check | Limited screener</title>
+<link rel="stylesheet" href="/static/app.css?v=1797871228">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Limited screener</a>
+  <form class="search" action="/go" method="get" role="search">
+    <label class="sr-only" for="q">Find an item</label>
+    <input id="q" name="q" type="search" placeholder="Find an item by name, acronym or id" autocomplete="off">
+  </form>
+  <nav aria-label="Main">
+    
+    <a href="/">Market</a>
+    
+    <a href="/catalog">Catalog</a>
+    
+    <a href="/picks">Picks</a>
+    
+    <a href="/best">Best to get</a>
+    
+    <a href="/trade" aria-current="page">Trade check</a>
+    
+    <a href="/finder">Trade finder</a>
+    
+    <a href="/research">Research</a>
+    
+  </nav>
+  <a class="status-pill" id="status-pill" href="/" title="Rolimons connection and how fresh the saved data is" data-state="unknown"><span class="dot" aria-hidden="true"></span><span class="status-text">Checking...</span></a>
+</header>
+<main class="page">
+
+<h1>Trade check</h1>
+<p class="muted">Put in an offer and see if it's fair for you. One item out for several smaller ones (a downgrade) should come back with an overpay; several items for one bigger one (an upgrade) costs you one. Nothing is sent.</p>
+<div class="tc-sides" id="tc" data-give="" data-get="">
+  
+  <section class="panel tc-side" data-side="give">
+    <h2>You give <span class="muted tc-total" id="tc-give-total"></span></h2>
+    <p class="error tc-msg" id="tc-give-msg" hidden></p>
+    <ul class="tc-items" id="tc-give-items"></ul>
+    <p class="muted tc-empty" id="tc-give-empty">No items yet. Pick them from the list below.</p>
+    <label class="tc-robux">Robux <input type="number" min="0" step="1" inputmode="numeric" id="tc-give-robux" placeholder="0"> <span class="muted">counted at 70% (Roblox takes 30%)</span></label>
+  </section>
+  
+  <section class="panel tc-side" data-side="get">
+    <h2>You get <span class="muted tc-total" id="tc-get-total"></span></h2>
+    <p class="error tc-msg" id="tc-get-msg" hidden></p>
+    <ul class="tc-items" id="tc-get-items"></ul>
+    <p class="muted tc-empty" id="tc-get-empty">No items yet. Pick them from the list below.</p>
+    <label class="tc-robux">Robux <input type="number" min="0" step="1" inputmode="numeric" id="tc-get-robux" placeholder="0"> <span class="muted">counted at 70% (Roblox takes 30%)</span></label>
+  </section>
+  
+</div>
+<section id="tc-result" class="panel tc-result" aria-live="polite" hidden></section>
+<section class="panel tc-pick" aria-labelledby="tc-pick-h">
+  <div class="tc-pick-head">
+    <h2 id="tc-pick-h">Add items</h2>
+    <div class="seg" role="group" aria-label="Add to">
+      <button type="button" data-target="give" aria-pressed="true">To you give</button>
+      <button type="button" data-target="get" aria-pressed="false">To you get</button>
+    </div>
+  </div>
+  <div class="toolbar">
+    <label class="sr-only" for="tc-pick-q">Filter by name</label>
+    <input id="tc-pick-q" type="search" autocomplete="off" placeholder="Filter by name, acronym or id">
+    <label class="sr-only" for="tc-pick-sort">Sort by</label>
+    <select id="tc-pick-sort">
+      <option value="value">Value</option>
+      <option value="rap">RAP</option>
+      <option value="demand">Demand</option>
+      <option value="name">Name</option>
+    </select>
+    <button class="btn" id="tc-pick-dir" type="button" aria-label="Sort direction">High to low</button>
+    <span class="count" id="tc-pick-count"></span>
+  </div>
+  <div id="tc-pick-grid" class="tc-pick-grid"><div class="skeleton" style="grid-column:1/-1"></div></div>
+  <nav class="pager" id="tc-pick-pager" aria-label="Item pages"></nav>
+</section>
+<details class="panel tc-about">
+  <summary>Where the margin comes from</summary>
+  <p>The <b>benchmark</b> is what the side giving several items usually adds in completed 1-for-many trades on RoUtility (last 30 days, Rolimons values at the time, lopsided trades hidden, outliers dropped). If the single item has at least 8 such trades, its own median is used; otherwise the median for items of similar value.</p>
+  <p>Measured on 2,505 trades: about <b>+6.7%</b> for items under 25k, <b>+4.8%</b> for 25k–100k, <b>+1.7%</b> for 100k–500k and about <b>0%</b> above 500k. How many items go on the other side barely matters. Under 100k demand matters: when the several items are in higher demand than the single one, the overpay is smaller (+5.6% instead of +8.3% under 25k, +3.6% instead of +6.7% for 25k–100k). Above 100k demand made no measurable difference, and in 1-for-1 trades the higher-demand item gets no overpay, because Rolimons values already include demand.</p>
+  <p>Trading guides suggest asking for about 8–10% on downgrades and expecting to pay 3–15% on upgrades. Treat those as opening asks: accepted trades settle lower, especially for big items.</p>
+  <p>Fair means within 5 points of the benchmark. Robux adds don't show in RoUtility's data, so the benchmark is for item-only trades.</p>
+</details>
+
+</main>
+<footer class="foot">Data from Rolimons. Scores are heuristics, not guarantees. Completed trades from RoUtility; images from Roblox. Read-only copy, data from 2026-12-21 17:47 UTC.</footer>
+<script>window.LIMSCREEN_STATIC={"exported": "2026-12-21T17:47:24+00:00", "live": "https://limscreen-live.limscreen.workers.dev"};document.documentElement.classList.add("static");</script>
+<script src="/static/tradecheck.js?v=1797871228"></script>
+<script src="/static/bestrank.js?v=1797871228"></script>
+<script src="/static/tradeup.js?v=1797871228"></script>
+<script src="/static/static-api.js?v=1797871228"></script>
+<script src="/static/common.js?v=1797871228"></script>
+<script src="/static/live.js?v=1797871228"></script>
+<script src="/static/trade.js?v=1797871228"></script>
+</body>
+</html>

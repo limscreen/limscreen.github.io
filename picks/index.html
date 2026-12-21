@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picks | Limited screener</title>
+<link rel="stylesheet" href="/static/app.css?v=1797871228">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Limited screener</a>
+  <form class="search" action="/go" method="get" role="search">
+    <label class="sr-only" for="q">Find an item</label>
+    <input id="q" name="q" type="search" placeholder="Find an item by name, acronym or id" autocomplete="off">
+  </form>
+  <nav aria-label="Main">
+    
+    <a href="/">Market</a>
+    
+    <a href="/catalog">Catalog</a>
+    
+    <a href="/picks" aria-current="page">Picks</a>
+    
+    <a href="/best">Best to get</a>
+    
+    <a href="/trade">Trade check</a>
+    
+    <a href="/finder">Trade finder</a>
+    
+    <a href="/research">Research</a>
+    
+  </nav>
+  <a class="status-pill" id="status-pill" href="/" title="Rolimons connection and how fresh the saved data is" data-state="unknown"><span class="dot" aria-hidden="true"></span><span class="status-text">Checking...</span></a>
+</header>
+<main class="page">
+
+<div class="toolbar">
+  <h1 style="margin:0 auto 0 0">Picks</h1>
+  <span class="muted" id="pk-date"></span>
+  <button class="btn primary" id="pk-refresh" type="button">Run a new screen</button>
+</div>
+<div id="pk-job" hidden class="panel" style="margin-bottom:1rem"><p id="pk-msg" style="margin:0 0 .5rem"></p><div class="progress"><i id="pk-bar" style="width:5%"></i></div></div>
+<div class="seg" role="tablist" aria-label="Strategy" id="pk-tabs"></div>
+<div id="pk-list" class="grid" style="margin-top:1rem"></div>
+
+</main>
+<footer class="foot">Data from Rolimons. Scores are heuristics, not guarantees. Completed trades from RoUtility; images from Roblox. Read-only copy, data from 2026-12-21 17:47 UTC.</footer>
+<script>window.LIMSCREEN_STATIC={"exported": "2026-12-21T17:47:24+00:00", "live": "https://limscreen-live.limscreen.workers.dev"};document.documentElement.classList.add("static");</script>
+<script src="/static/tradecheck.js?v=1797871228"></script>
+<script src="/static/bestrank.js?v=1797871228"></script>
+<script src="/static/tradeup.js?v=1797871228"></script>
+<script src="/static/static-api.js?v=1797871228"></script>
+<script src="/static/common.js?v=1797871228"></script>
+<script src="/static/live.js?v=1797871228"></script>
+<script src="/static/picks.js?v=1797871228"></script>
+</body>
+</html>

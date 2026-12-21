@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best to get | Limited screener</title>
+<link rel="stylesheet" href="/static/app.css?v=1797871228">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Limited screener</a>
+  <form class="search" action="/go" method="get" role="search">
+    <label class="sr-only" for="q">Find an item</label>
+    <input id="q" name="q" type="search" placeholder="Find an item by name, acronym or id" autocomplete="off">
+  </form>
+  <nav aria-label="Main">
+    
+    <a href="/">Market</a>
+    
+    <a href="/catalog">Catalog</a>
+    
+    <a href="/picks">Picks</a>
+    
+    <a href="/best" aria-current="page">Best to get</a>
+    
+    <a href="/trade">Trade check</a>
+    
+    <a href="/finder">Trade finder</a>
+    
+    <a href="/research">Research</a>
+    
+  </nav>
+  <a class="status-pill" id="status-pill" href="/" title="Rolimons connection and how fresh the saved data is" data-state="unknown"><span class="dot" aria-hidden="true"></span><span class="status-text">Checking...</span></a>
+</header>
+<main class="page">
+
+<div class="toolbar">
+  <h1 style="margin:0 auto 0 0">Best to get</h1>
+  <button class="btn primary" id="bg-refresh" type="button" title="Downloads RoUtility trades for the items listed with the current filters">Download today's trades</button>
+</div>
+<p class="muted bg-intro">Items people overpay for whose value looks set to rise. Scores rank the items shown, so the filters change them.</p>
+<div id="bg-job" hidden class="panel" style="margin-bottom:1rem"><p id="bg-msg" style="margin:0 0 .5rem"></p><div class="progress"><i id="bg-bar" style="width:2%"></i></div></div>
+<div class="bg-filters" role="search" aria-label="Filter the ranking">
+  <div class="seg bg-range" role="group" aria-label="Value">
+    <button type="button" data-range="0-10000">Under 10K</button>
+    <button type="button" data-range="10000-100000">10K–100K</button>
+    <button type="button" data-range="100000-1000000">100K–1M</button>
+    <button type="button" data-range="1000000-">1M+</button>
+    <button type="button" data-range="custom">Custom</button>
+  </div>
+  <span class="bg-custom" id="bg-custom" hidden>
+    <label class="bg-field"><span class="sr-only">Value from</span><input id="bg-min" type="number" min="0" step="10000" value="100000" aria-label="Value from"></label>
+    <span class="muted">to</span>
+    <label class="bg-field"><span class="sr-only">Value to</span><input id="bg-max" type="number" min="0" step="10000" value="1000000" aria-label="Value to" placeholder="no limit"></label>
+  </span>
+  <div class="seg bg-demand" role="group" aria-label="Demand">
+    <button type="button" data-demand="">Any demand</button>
+    <button type="button" data-demand="1">Low+</button>
+    <button type="button" data-demand="2">Normal+</button>
+    <button type="button" data-demand="3">High+</button>
+    <button type="button" data-demand="4">Amazing</button>
+  </div>
+  <label class="bg-check"><input id="bg-valued" type="checkbox"> Valued only</label>
+  <label class="bg-check"><input id="bg-judged" type="checkbox"> Enough trades only</label>
+  <div class="seg bg-view" role="group" aria-label="Show as">
+    <button type="button" data-view="cards">Cards</button>
+    <button type="button" data-view="table">Table</button>
+  </div>
+  <span class="count" id="bg-count"></span>
+</div>
+<p class="muted" id="bg-data"></p>
+<div id="bg-list" aria-live="polite"><div class="skeleton"></div></div>
+<nav class="pager" id="bg-pager" aria-label="Pages"></nav>
+<details class="panel tc-about">
+  <summary>How the score works</summary>
+  <p>The score is the average of two parts, each ranked 0&ndash;100 against the other items shown.</p>
+  <p><b>Overpay</b>: what the item really goes for in trades. The median overpay people add to get it in completed RoUtility trades from the last 30 days (several items for it when it has enough such trades, otherwise all its one-item trades), compared with what's normal for items of its size (about +6.7% under 25k down to about 0% above 500k), counted 70%, plus how often it trades, counted 30%. Too few trades scores 0.</p>
+  <p><b>Outlook</b>: where its value is likely to go next, from its saved Rolimons history. A steady RAP rise over 30 days, a recent value raise and listings well above value score well; a fast run-up, a value cut and listings near or below value score badly. RAP compared with value only counts for items that sell often (fully from about 0.5 sales a day): for rarely sold items RAP says little about their value. Hover an Outlook bar for the numbers. No saved history scores 0; warning signs like a likely value cut score 0.</p>
+  <p>Trades go at value for every kind of item: in 2,716 completed trades, what people gave was typically within 5&ndash;10% of the item's value but 10&ndash;36% off its RAP. The outlook curves were set from 3 years of saved history, where its top 5 picks beat the average item by about 6% in value over 90 days (less in the last year, and the curves were tuned on that same history).</p>
+  <p>Projected and hyped items, and items with a RAP spike or a fresh demand drop, are left out. This page never asks Rolimons for anything, so it works while Rolimons is blocking us. Scores are a ranking, not a promise.</p>
+</details>
+
+</main>
+<footer class="foot">Data from Rolimons. Scores are heuristics, not guarantees. Completed trades from RoUtility; images from Roblox. Read-only copy, data from 2026-12-21 17:47 UTC.</footer>
+<script>window.LIMSCREEN_STATIC={"exported": "2026-12-21T17:47:24+00:00", "live": "https://limscreen-live.limscreen.workers.dev"};document.documentElement.classList.add("static");</script>
+<script src="/static/tradecheck.js?v=1797871228"></script>
+<script src="/static/bestrank.js?v=1797871228"></script>
+<script src="/static/tradeup.js?v=1797871228"></script>
+<script src="/static/static-api.js?v=1797871228"></script>
+<script src="/static/common.js?v=1797871228"></script>
+<script src="/static/live.js?v=1797871228"></script>
+<script src="/static/best.js?v=1797871228"></script>
+</body>
+</html>

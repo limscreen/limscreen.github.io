@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade finder | Limited screener</title>
+<link rel="stylesheet" href="/static/app.css?v=1797871228">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Limited screener</a>
+  <form class="search" action="/go" method="get" role="search">
+    <label class="sr-only" for="q">Find an item</label>
+    <input id="q" name="q" type="search" placeholder="Find an item by name, acronym or id" autocomplete="off">
+  </form>
+  <nav aria-label="Main">
+    
+    <a href="/">Market</a>
+    
+    <a href="/catalog">Catalog</a>
+    
+    <a href="/picks">Picks</a>
+    
+    <a href="/best">Best to get</a>
+    
+    <a href="/trade">Trade check</a>
+    
+    <a href="/finder" aria-current="page">Trade finder</a>
+    
+    <a href="/research">Research</a>
+    
+  </nav>
+  <a class="status-pill" id="status-pill" href="/" title="Rolimons connection and how fresh the saved data is" data-state="unknown"><span class="dot" aria-hidden="true"></span><span class="status-text">Checking...</span></a>
+</header>
+<main class="page">
+
+<h1>Trade finder</h1>
+<p class="muted">Find ads and offers for any player's limiteds. You decide which trades to make on Roblox.</p>
+<form id="tf-form" class="panel tf-form" autocomplete="off" novalidate>
+  <label>Roblox user id <span class="muted">(yours or anyone's)</span>
+    <input id="tf-user" class="field" inputmode="numeric" pattern="[0-9]*" required placeholder="e.g. 1"></label>
+  <label>Trading with <span class="muted">(optional user id)</span>
+    <input id="tf-with" class="field" inputmode="numeric" pattern="[0-9]*" placeholder="Their user id"></label>
+  <button class="btn primary" type="submit">Find trades</button>
+  <label class="bg-check tf-note"><input id="tf-tradable" type="checkbox" checked> Only items not on hold</label>
+  <p class="muted tf-note">Leave the second id blank for Best to get suggestions. This browser remembers both ids.</p>
+</form>
+<div id="tf-progress" class="tf-progress" hidden>
+  <div class="tf-bar" role="progressbar" aria-label="Finding trades" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="tf-bar-fill"></span></div>
+  <p id="tf-step" class="muted" aria-live="polite"></p>
+</div>
+<div id="tf-status" class="tf-status" aria-live="polite"></div>
+<section id="tf-ads" class="panel" hidden aria-labelledby="tf-ads-h">
+  <h2 id="tf-ads-h">Traders who want these items</h2>
+  <p class="muted tf-note">Their Rolimons ad (last 3 hours) asks for an item this player has. Each card is a trade to send them, built from what their ad offers: fair by Trade check, with you slightly ahead. Newest first, one per trader.</p>
+  <div id="tf-ads-list" class="tf-list"></div>
+</section>
+<section id="tf-offers" class="panel" hidden aria-labelledby="tf-offers-h">
+  <h2 id="tf-offers-h">Offers to make</h2>
+  <p id="tf-offers-note" class="muted tf-note"></p>
+  <div id="tf-offers-list" class="tf-list"></div>
+</section>
+<section id="tf-long" class="panel" hidden aria-labelledby="tf-long-h">
+  <h2 id="tf-long-h">Long shots</h2>
+  <p class="muted tf-note">A bit under equal value (up to 8% under). Worth a try with someone who really wants your items; expect most to say no.</p>
+  <div id="tf-long-list" class="tf-list"></div>
+</section>
+
+</main>
+<footer class="foot">Data from Rolimons. Scores are heuristics, not guarantees. Completed trades from RoUtility; images from Roblox. Read-only copy, data from 2026-12-21 17:47 UTC.</footer>
+<script>window.LIMSCREEN_STATIC={"exported": "2026-12-21T17:47:24+00:00", "live": "https://limscreen-live.limscreen.workers.dev"};document.documentElement.classList.add("static");</script>
+<script src="/static/tradecheck.js?v=1797871228"></script>
+<script src="/static/bestrank.js?v=1797871228"></script>
+<script src="/static/tradeup.js?v=1797871228"></script>
+<script src="/static/static-api.js?v=1797871228"></script>
+<script src="/static/common.js?v=1797871228"></script>
+<script src="/static/live.js?v=1797871228"></script>
+<script src="/static/tradecheck.js?v=1797871228"></script>
+<script src="/static/finder.js?v=1797871228"></script>
+<script src="/static/finder-page.js?v=1797871228"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market | Limited screener</title>
+<link rel="stylesheet" href="/static/app.css?v=1797871228">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Limited screener</a>
+  <form class="search" action="/go" method="get" role="search">
+    <label class="sr-only" for="q">Find an item</label>
+    <input id="q" name="q" type="search" placeholder="Find an item by name, acronym or id" autocomplete="off">
+  </form>
+  <nav aria-label="Main">
+    
+    <a href="/" aria-current="page">Market</a>
+    
+    <a href="/catalog">Catalog</a>
+    
+    <a href="/picks">Picks</a>
+    
+    <a href="/best">Best to get</a>
+    
+    <a href="/trade">Trade check</a>
+    
+    <a href="/finder">Trade finder</a>
+    
+    <a href="/research">Research</a>
+    
+  </nav>
+  <a class="status-pill" id="status-pill" href="/" title="Rolimons connection and how fresh the saved data is" data-state="unknown"><span class="dot" aria-hidden="true"></span><span class="status-text">Checking...</span></a>
+</header>
+<main class="page">
+
+<section class="mk-head">
+  <h1>Market</h1>
+  <div class="seg mk-switch" id="mk-switch" role="group" aria-label="Market view">
+    <button type="button" data-view="today" aria-pressed="true">Today</button>
+    <button type="button" data-view="week" aria-pressed="false">This week</button>
+  </div>
+  <p class="muted">Value changes, today's RAP moves and the latest trades. Updates by itself.</p>
+  <p class="mk-clock muted" id="mk-clock" aria-live="off"></p>
+</section>
+
+<div id="mk-today">
+<section class="mk-ticker" id="mk-ticker" aria-label="Latest Rolimons value changes">
+  <div class="mk-ticker-track" id="mk-ticker-track"><span class="muted">Loading value changes...</span></div>
+</section>
+
+<section class="mk-best" aria-labelledby="mk-best-h">
+  <div class="mk-section-head">
+    <h2 id="mk-best-h">Best to get now</h2>
+    <a class="btn ghost" href="/best">Full ranking</a>
+  </div>
+  <div class="mk-stage" id="mk-best"><div class="skeleton" style="grid-column:1/-1"></div></div>
+</section>
+
+<div class="mk-cols">
+  <section class="panel mk-movers" aria-labelledby="mk-up-h">
+    <div class="mk-section-head"><h2 id="mk-up-h">Rising today</h2></div>
+    <ol class="mk-list" id="mk-up"><li class="skeleton"></li></ol>
+  </section>
+  <section class="panel mk-movers" aria-labelledby="mk-down-h">
+    <div class="mk-section-head"><h2 id="mk-down-h">Falling today</h2></div>
+    <ol class="mk-list" id="mk-down"><li class="skeleton"></li></ol>
+  </section>
+</div>
+<p class="muted mk-note" id="mk-movers-note"></p>
+
+<section class="panel mk-trades" aria-labelledby="mk-trades-h">
+  <div class="mk-section-head">
+    <h2 id="mk-trades-h">Latest trades</h2>
+    <span class="mk-live" id="mk-live" title="Trades for the busiest items refresh every 10 minutes"><span class="dot" aria-hidden="true"></span>Live</span>
+  </div>
+  <p class="muted mk-note">Completed trades from RoUtility, at Rolimons values at the time of the trade.</p>
+  <ol class="mk-feed" id="mk-trades" aria-live="polite"><li class="skeleton"></li></ol>
+</section>
+</div>
+
+<section id="mk-week" class="wk" aria-label="This week's market recap" hidden>
+  <div class="panel wk-loading"><div class="skeleton"></div><div class="skeleton" style="width:65%"></div></div>
+</section>
+
+</main>
+<footer class="foot">Data from Rolimons. Scores are heuristics, not guarantees. Completed trades from RoUtility; images from Roblox. Read-only copy, data from 2026-12-21 17:47 UTC.</footer>
+<script>window.LIMSCREEN_STATIC={"exported": "2026-12-21T17:47:24+00:00", "live": "https://limscreen-live.limscreen.workers.dev"};document.documentElement.classList.add("static");</script>
+<script src="/static/tradecheck.js?v=1797871228"></script>
+<script src="/static/bestrank.js?v=1797871228"></script>
+<script src="/static/tradeup.js?v=1797871228"></script>
+<script src="/static/static-api.js?v=1797871228"></script>
+<script src="/static/common.js?v=1797871228"></script>
+<script src="/static/live.js?v=1797871228"></script>
+<script src="/static/market.js?v=1797871228"></script>
+</body>
+</html>

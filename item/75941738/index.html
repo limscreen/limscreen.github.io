@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monster Friend | Limited screener</title>
+<link rel="stylesheet" href="/static/app.css?v=1797871228">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Limited screener</a>
+  <form class="search" action="/go" method="get" role="search">
+    <label class="sr-only" for="q">Find an item</label>
+    <input id="q" name="q" type="search" placeholder="Find an item by name, acronym or id" autocomplete="off">
+  </form>
+  <nav aria-label="Main">
+    
+    <a href="/">Market</a>
+    
+    <a href="/catalog" aria-current="page">Catalog</a>
+    
+    <a href="/picks">Picks</a>
+    
+    <a href="/best">Best to get</a>
+    
+    <a href="/trade">Trade check</a>
+    
+    <a href="/finder">Trade finder</a>
+    
+    <a href="/research">Research</a>
+    
+  </nav>
+  <a class="status-pill" id="status-pill" href="/" title="Rolimons connection and how fresh the saved data is" data-state="unknown"><span class="dot" aria-hidden="true"></span><span class="status-text">Checking...</span></a>
+</header>
+<main class="page">
+
+<article id="item" data-item="75941738" data-value="12473" data-unvalued="1">
+  <section class="hero">
+    <div class="pedestal lit hero-pedestal" data-thumb="75941738"><span class="acr">Mo</span></div>
+    <div class="hero-main">
+      <h1>Monster Friend</h1>
+      <div class="badges hero-meta">
+        
+        <span id="hero-demand" data-level="-1" data-label="None"></span>
+        <span id="hero-trend" data-trend="-1"></span>
+        
+        
+        
+        <span class="badge unv">Unvalued</span>
+      </div>
+      <div class="hero-actions">
+        <a class="hero-link primary" href="/trade?give=75941738"><span data-icon="trade"></span>Check a trade with this</a>
+        <a class="hero-link" href="https://www.rolimons.com/item/75941738" rel="noopener" target="_blank">Rolimons <span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+        <a class="hero-link" href="https://routility.io/catalog/75941738" rel="noopener" target="_blank">RoUtility <span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+      </div>
+      <div class="item-prices">
+        <div class="price-tile price-value">
+          <span class="pt-label">Value</span>
+          <b class="pt-num v" >-</b>
+          <span class="pt-note">Unvalued</span>
+        </div>
+        <div class="price-tile price-rap">
+          <span class="pt-label">RAP</span>
+          <b class="pt-num r num-ic"><span data-icon="robux"></span><span data-count="12473">12,473</span></b>
+          <span class="pt-note">Recent Robux avg</span>
+        </div>
+        <div class="price-tile price-best">
+          <span class="pt-label">Best price</span>
+          <b class="pt-num best num-ic"><span id="n-best-ic" data-icon="robux" hidden></span><span id="n-best">-</span></b>
+          <span class="pt-note">Cheapest seller</span>
+        </div>
+        <div class="price-tile price-usd">
+          <span class="pt-label" id="n-usd-label">USD (RoUtility)</span>
+          <b class="pt-num usd" id="n-usd">-</b>
+          <span class="pt-note">Estimated cash</span>
+        </div>
+      </div>
+      <dl class="item-stats">
+        <div><dt>Copies</dt><dd id="n-copies">-</dd></div>
+        <div><dt>Premium copies</dt><dd id="n-premium">-</dd></div>
+        <div><dt>Owners</dt><dd id="n-owners">-</dd></div>
+        <div><dt>Sales a day</dt><dd id="n-sales">-</dd></div>
+      </dl>
+    </div>
+    <div class="panel verdict verdict-robux" id="verdict" aria-live="polite">
+      <div class="skeleton" style="width:52%"></div><div class="skeleton" style="height:1.75rem;width:62%"></div><div class="skeleton" style="width:86%"></div>
+      <p class="muted" style="margin:.6rem 0 0;font-size:.85rem">Reading this item's Rolimons page and RoUtility trades. This can take up to a minute while requests are spaced out.</p>
+    </div>
+  </section>
+
+  <section class="cols" style="margin-top:1.5rem" id="analysis" aria-live="polite"></section>
+
+  <section class="panel" id="completed" hidden style="margin-top:1rem"></section>
+
+  <section class="charts" id="charts">
+    <div class="toolbar">
+      <h2 style="margin:0 auto 0 0">History</h2>
+      <div class="seg" role="group" aria-label="Chart range" id="ranges">
+        <button type="button" data-range="7">1W</button><button type="button" data-range="30">1M</button>
+        <button type="button" data-range="90">3M</button><button type="button" data-range="180">6M</button>
+        <button type="button" data-range="365" aria-pressed="true">1Y</button><button type="button" data-range="0">All</button>
+      </div>
+    </div>
+    <div id="chart-area"></div>
+  </section>
+</article>
+
+</main>
+<footer class="foot">Data from Rolimons. Scores are heuristics, not guarantees. Completed trades from RoUtility; images from Roblox. Read-only copy, data from 2026-12-21 17:47 UTC.</footer>
+<script>window.LIMSCREEN_STATIC={"exported": "2026-12-21T17:47:24+00:00", "live": "https://limscreen-live.limscreen.workers.dev"};document.documentElement.classList.add("static");</script>
+<script src="/static/tradecheck.js?v=1797871228"></script>
+<script src="/static/bestrank.js?v=1797871228"></script>
+<script src="/static/tradeup.js?v=1797871228"></script>
+<script src="/static/static-api.js?v=1797871228"></script>
+<script src="/static/common.js?v=1797871228"></script>
+<script src="/static/live.js?v=1797871228"></script>
+<script src="/static/charts.js?v=1797871228"></script><script src="/static/item.js?v=1797871228"></script>
+</body>
+</html>
