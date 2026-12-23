@@ -1,0 +1,29 @@
+{
+  "roblox_user_id": 0,
+  "rolimons": {
+    "enabled": true,
+    "cookie": "PASTE _RoliVerification VALUE",
+    "interval_minutes": 30
+  },
+  "routility": {
+    "enabled": true,
+    "cookie": "PASTE WHOLE Cookie HEADER",
+    "interval_minutes": 30,
+    "replace_old_ad": true
+  },
+  "ads": [
+    {
+      "offer": [1029025],
+      "request": [],
+      "tags": ["any", "upgrade"],
+      "robux": 0,
+      "note": "Send offers!"
+    },
+    {
+      "offer": [1029025, 1028720],
+      "request": [1031429],
+      "tags": ["adds"],
+      "sites": ["rolimons", "routility"]
+    }
+  ]
+}

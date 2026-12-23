@@ -1,0 +1,5 @@
+# These hold your login cookies and posting history. Never commit them.
+config.json
+state.json
+state.json.tmp
+__pycache__/
